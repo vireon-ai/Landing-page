@@ -23,7 +23,7 @@ const Footer = () => {
                             <h3>Vireon</h3>
                         </div>
                         <p>
-                            Empowering businesses with intelligent automation and data-driven strategies for the AI era.
+                            Conectamos las aplicaciones que ya usas y ponemos agentes de IA a hacer el trabajo repetitivo.
                         </p>
                         <ul className="footer-contacto">
                             <li>
@@ -31,6 +31,7 @@ const Footer = () => {
                                     href={whatsappUrl('Hola Vireon, quiero más información.')}
                                     target="_blank"
                                     rel="noopener noreferrer"
+                                    aria-label={`WhatsApp: ${WHATSAPP_VISIBLE} (se abre en otra pestaña)`}
                                 >
                                     <MessageCircle size={18} aria-hidden="true" />
                                     WhatsApp: {WHATSAPP_VISIBLE}
@@ -47,28 +48,29 @@ const Footer = () => {
                         </ul>
                     </div>
 
+                    {/* Mismas ligas que el menú, agrupadas por tipo. Las anclas son los id reales
+                        de cada sección. */}
                     <div className="footer-col">
-                        <h4>Company</h4>
+                        <h4>Qué hacemos y cómo</h4>
                         <ul className="footer-links">
-                            <li><a href="#services">Services</a></li>
-                            <li><a href="#process">Process</a></li>
-                            <li><a href="#about">About Us</a></li>
-                            <li><a href="#contact">Contact</a></li>
+                            <li><a href="/soluciones/portero/">Portero</a></li>
+                            <li><a href="#services">Servicios</a></li>
+                            <li><a href="#methodology">Metodología</a></li>
                         </ul>
                     </div>
 
                     <div className="footer-col">
-                        <h4>Resources</h4>
+                        <h4>Recursos</h4>
                         <ul className="footer-links">
-                            <li><a href="#roi">ROI Calculator</a></li>
-                            <li><a href="#quiz">Quiz</a></li>
-
+                            <li><a href="#roi">Calculadora ROI</a></li>
+                            <li><a href="#quiz">Test de madurez en IA</a></li>
+                            <li><a href="#faq">Preguntas frecuentes</a></li>
                         </ul>
                     </div>
                 </div>
 
                 <div className="footer-bottom">
-                    <p>&copy; {new Date().getFullYear()} Vireon. All rights reserved.</p>
+                    <p>&copy; {new Date().getFullYear()} Vireon. Todos los derechos reservados.</p>
                     <nav className="footer-legal" aria-label="Documentos legales">
                         <a href="/aviso-de-privacidad/" className="footer-legal-link">
                             Aviso de Privacidad
@@ -82,9 +84,9 @@ const Footer = () => {
                             href="https://www.instagram.com/vireon_consulting/"
                             target="_blank"
                             rel="noopener noreferrer"
-                            aria-label="Instagram de Vireon"
+                            aria-label="Instagram de Vireon (se abre en otra pestaña)"
                         >
-                            <Instagram size={20} />
+                            <Instagram size={20} aria-hidden="true" />
                         </a>
                     </div>
                 </div>

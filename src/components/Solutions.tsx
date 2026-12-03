@@ -29,15 +29,15 @@ const SOLUCIONES: Solucion[] = [
         giro: 'Inmobiliarias',
         estado: 'Próximamente',
         nombre: 'Portero',
-        frase: 'El agente de WhatsApp que atiende a tus leads inmobiliarios al instante.',
+        frase: 'El agente de WhatsApp que atiende a tus prospectos inmobiliarios al instante.',
         descripcion:
             'Pensado para inmobiliarias: Portero responde y da seguimiento a cada prospecto que te escribe por WhatsApp, a cualquier hora, con el tono y la información de tu inmobiliaria. Es personalizable para cada cliente e incluye un portal web para seguir tus conversaciones.',
         // VALIDAR con Luis: que estas funciones coincidan con la primera versión de Portero.
         puntos: [
             { icono: Clock, texto: 'Atención inmediata, las 24 horas' },
             { icono: SlidersHorizontal, texto: 'Configurable con tu información y tu tono' },
-            { icono: LayoutDashboard, texto: 'Portal web para seguir conversaciones y leads' },
-            { icono: BadgeCheck, texto: 'Basado en un agente que ya opera con leads reales' },
+            { icono: LayoutDashboard, texto: 'Portal web para seguir conversaciones y prospectos' },
+            { icono: BadgeCheck, texto: 'Basado en un agente que ya opera con prospectos reales' },
         ],
         cta: { texto: 'Unirme a la lista de espera', href: '/soluciones/portero/#lista-de-espera' },
     },

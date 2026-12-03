@@ -82,7 +82,7 @@
 }
 
 .footer-links a:hover {
-    color: var(--primary);
+    color: var(--primary-deep);
 }
 
 .footer-bottom {
@@ -100,7 +100,7 @@
 }
 
 .social-links a:hover {
-    color: var(--primary);
+    color: var(--primary-deep);
 }
 
 /* Deja libre el rincón donde va el botón flotante de WhatsApp (50px + 16px de

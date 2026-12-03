@@ -46,7 +46,7 @@ const Navbar = () => {
             <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
                 <div className="container navbar-container">
                     <a href="#" className="logo">
-                        <img src={vireonLogo} alt="" className="logo-img" />
+                        <img src={vireonLogo} alt="" className="logo-img" width={40} height={40} />
                         <span className="logo-text">Vireon</span>
                     </a>
 

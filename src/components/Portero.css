@@ -2056,8 +2056,7 @@ html:has(.portero-page) {
     }
 
     .portero-revelar.is-pendiente,
-    .is-pendiente .portero-beneficio,
-    .is-pendiente .ptab-barra span {
+    .is-pendiente .portero-beneficio {
         opacity: 1;
         transform: none;
     }

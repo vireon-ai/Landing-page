@@ -19,7 +19,7 @@ const Footer = () => {
                 <div className="footer-grid">
                     <div className="footer-brand">
                         <div className="brand-logo">
-                            <img src={vireonLogo} alt="Vireon Logo" className="logo-img" style={{ height: '30px', width: 'auto' }} />
+                            <img src={vireonLogo} alt="" className="logo-img" width={30} height={30} style={{ height: '30px', width: 'auto' }} />
                             <h3>Vireon</h3>
                         </div>
                         <p>

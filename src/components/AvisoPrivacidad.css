@@ -37,9 +37,12 @@
     color: var(--text-primary);
 }
 
+/* El logo es cuadrado: con las dos medidas fijas el encabezado no salta al
+   cargar la imagen. Va aquí y no en el <img> para no tocar los componentes del
+   texto legal. */
 .aviso-logo-img {
     height: 32px;
-    width: auto;
+    width: 32px;
 }
 
 .aviso-volver {
@@ -301,7 +304,18 @@
         padding: var(--spacing-md);
     }
 
+    /* En teléfono el nombre se oculta solo a la vista: si se quitara con
+       display: none, el enlace del logo se quedaría sin nombre para los
+       lectores de pantalla (la imagen lleva alt=""). */
     .aviso-logo span {
-        display: none;
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
     }
 }

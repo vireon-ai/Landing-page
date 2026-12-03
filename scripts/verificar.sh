@@ -101,15 +101,21 @@ if [ "$RAPIDO" -eq 0 ]; then
   fi
 
   paso "Presupuesto de peso"
-  # 100 KB gzip de JS en total. Hoy son ~81 KB. El sitio se vende rápido y eso
-  # no se negocia: el movimiento va en CSS y SVG, no en librerías.
+  # 102 KB gzip de JS en total, sumando las cuatro páginas. Hoy son ~101 KB. El
+  # sitio se vende rápido y eso no se negocia: el movimiento va en CSS y SVG, no
+  # en librerías.
+  #
+  # Era de 100 KB. Subió a 102 el 3 de diciembre de 2026, con el visto bueno del
+  # dueño, por la réplica del portal en /soluciones/portero/ (PorteroPortal):
+  # ese peso solo se descarga en esa página, la landing no carga nada de él. No
+  # lo vuelvas a subir sin mirar primero qué carga cada página por separado.
   JS_GZIP=$(node -e '
     const fs=require("fs"),z=require("zlib"),p=require("path");
     const d="dist/assets"; let t=0;
     for (const f of fs.existsSync(d)?fs.readdirSync(d):[]) if (f.endsWith(".js")) t+=z.gzipSync(fs.readFileSync(p.join(d,f))).length;
     process.stdout.write(String(Math.round(t/1024)));')
-  if [ "${JS_GZIP:-0}" -le 100 ]; then ok "JavaScript total: ${JS_GZIP} KB gzip (tope 100 KB)"
-  else falla "JavaScript total: ${JS_GZIP} KB gzip, rebasa el tope de 100 KB"; fi
+  if [ "${JS_GZIP:-0}" -le 102 ]; then ok "JavaScript total: ${JS_GZIP} KB gzip (tope 102 KB)"
+  else falla "JavaScript total: ${JS_GZIP} KB gzip, rebasa el tope de 102 KB"; fi
 
   GRANDES=$(find dist public -type f \( -name '*.png' -o -name '*.jpg' -o -name '*.jpeg' -o -name '*.webp' -o -name '*.gif' -o -name '*.ico' -o -name '*.svg' -o -name '*.mp4' \) -size +150k 2>/dev/null)
   if [ -n "$GRANDES" ]; then

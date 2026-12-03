@@ -1,0 +1,1207 @@
+/* Réplica del portal de Portero.
+   Por fuera (pestañas, ventana, pie) va con los colores de Vireon. Por dentro
+   va con Bitácora, el sistema del portal real: papel, tinta, filetes en vez de
+   cajas, serifa para títulos, cifras y lo que dijo el prospecto. Los colores son
+   las variables --portero-* de src/styles/index.css. Todo claro.
+
+   La ventana es un contenedor (container-type): las pantallas se acomodan al
+   ancho de la ventana, no al de la página, igual que el portal se acomoda al
+   del navegador. */
+
+.pportal {
+    --pp-serifa: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    --pp-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    margin: 0;
+}
+
+/* Pestañas ---------------------------------------------------------------- */
+
+.pportal-pestanas {
+    display: flex;
+    justify-content: center;
+    gap: 0.25rem;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0.3rem;
+    border: 1px solid var(--border-tint);
+    border-radius: var(--radius-full);
+    background: var(--glass);
+}
+
+.pportal-pestana {
+    min-height: 44px;
+    padding: 0.5rem 1.1rem;
+    border: 0;
+    border-radius: var(--radius-full);
+    background: transparent;
+    font-family: inherit;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition:
+        background var(--transition-fast),
+        color var(--transition-fast);
+}
+
+/* En el celular las tres pestañas se reparten el ancho, en una sola línea. */
+@media (max-width: 480px) {
+    .pportal-pestanas {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, auto));
+        width: 100%;
+        gap: 0.15rem;
+    }
+
+    .pportal-pestana {
+        padding: 0.4rem 0.45rem;
+        font-size: 0.8125rem;
+        line-height: 1.15;
+    }
+}
+
+.pportal-pestana:hover {
+    color: var(--text-primary);
+    background: var(--bg-tertiary);
+}
+
+.pportal-pestana[aria-selected='true'] {
+    background: var(--gradient-deep);
+    color: var(--bg-primary);
+}
+
+.pportal-pestana:focus-visible,
+.pportal-panel:focus-visible {
+    outline: 3px solid var(--primary-deep);
+    outline-offset: 2px;
+}
+
+/* La ventana recorta lo que sale de ella (overflow: hidden): el anillo del
+   panel va por dentro, o solo se veía una raya arriba. */
+.pportal-panel:focus-visible {
+    outline-offset: -3px;
+}
+
+.pportal-descripcion {
+    max-width: 40rem;
+    min-height: 3.2em;
+    margin: 1rem auto 1.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    text-align: center;
+    text-wrap: pretty;
+}
+
+/* Ventana ----------------------------------------------------------------- */
+
+.pportal-ventana {
+    position: relative;
+    container-type: inline-size;
+    border: 1px solid var(--border-tint);
+    border-radius: var(--radius-xl);
+    background: var(--portero-papel);
+    box-shadow:
+        var(--shadow-xl),
+        0 40px 80px -40px color-mix(in srgb, var(--secondary) 55%, transparent);
+    overflow: hidden;
+}
+
+.pportal-barra {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 1rem;
+    background: var(--bg-tertiary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.pportal-puntos {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.pportal-puntos span {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: var(--radius-full);
+    background: var(--border-color);
+}
+
+.pportal-barra p {
+    flex: 1;
+    min-width: 0;
+    max-width: 20rem;
+    margin: 0 auto;
+    padding: 0.2rem 0.75rem;
+    border-radius: var(--radius-full);
+    background: var(--bg-primary);
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pportal-ilustrativo {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-full);
+    background: color-mix(in srgb, var(--accent) 30%, var(--bg-primary));
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.pportal-panel {
+    font-family: 'Inter', sans-serif;
+    color: var(--portero-tinta);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .pportal-panel:not([hidden]) {
+        animation: pportal-entra 360ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+}
+
+@keyframes pportal-entra {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+.pportal-pie {
+    margin-top: 1rem;
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+/* ==========================================================================
+   Adentro: Bitácora
+   ========================================================================== */
+
+.pportal-panel h3,
+.pportal-panel h4 {
+    margin: 0;
+    font-family: var(--pp-serifa);
+    color: var(--portero-tinta);
+    letter-spacing: -0.01em;
+}
+
+.pportal-panel p,
+.pportal-panel dl,
+.pportal-panel dd,
+.pportal-panel ol,
+.pportal-panel ul {
+    margin: 0;
+    padding: 0;
+}
+
+.pp-rotulo {
+    font-family: var(--pp-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--portero-tinta-tenue);
+}
+
+.pp-nota {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--portero-tinta-tenue);
+}
+
+.pp-hora,
+.pp-cifra-chica {
+    font-family: var(--pp-mono);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--portero-tinta-tenue);
+}
+
+.pp-persona {
+    font-family: var(--pp-serifa);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--portero-tinta);
+}
+
+.pp-marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--pp-serifa);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--portero-tinta);
+}
+
+.pp-marca svg {
+    color: var(--portero-acento);
+}
+
+/* Sellos y señales */
+
+.pp-senal,
+.pp-medidor {
+    flex-shrink: 0;
+}
+
+.pp-sello {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    width: fit-content;
+    padding: 0.15rem 0.45rem;
+    border: 1px solid;
+    border-radius: 2px;
+    font-family: var(--pp-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.pp-sello--verde {
+    border-color: var(--portero-ok);
+    background: var(--portero-ok-suave);
+    color: var(--portero-ok-tinta);
+}
+
+.pp-sello--ambar {
+    border-color: var(--portero-aviso);
+    background: var(--portero-aviso-suave);
+    color: var(--portero-aviso-tinta);
+}
+
+.pp-sello--rojo {
+    border-color: var(--portero-mal);
+    color: var(--portero-mal-tinta);
+}
+
+
+.pp-sello-caja {
+    padding: 0.1rem 0.4rem;
+    border: 1.5px solid var(--portero-ok);
+    border-radius: 2px;
+    font-family: var(--pp-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--portero-ok-tinta);
+}
+
+.pp-intencion {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.15rem 0.5rem;
+    font-size: 0.8125rem;
+}
+
+.pp-intencion-nivel {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 600;
+    color: var(--portero-tinta);
+}
+
+.pp-intencion-razones {
+    color: var(--portero-tinta-media);
+}
+
+/* Botones dibujados: no son controles. */
+.pp-boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    width: fit-content;
+    min-height: 2.25rem;
+    padding: 0.4rem 0.85rem;
+    border: 1.5px solid var(--portero-tinta);
+    border-radius: 3px;
+    background: var(--portero-superficie);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--portero-tinta);
+    white-space: nowrap;
+}
+
+.pp-boton--primario {
+    background: var(--portero-tinta);
+    color: var(--portero-superficie);
+}
+
+/* Gráficas */
+
+.pp-grafica {
+    width: 5.75rem;
+    height: 2.5rem;
+    flex-shrink: 0;
+}
+
+.pp-columna {
+    fill: var(--portero-sin-nivel);
+}
+
+.pp-columna--ultima {
+    fill: var(--portero-tinta);
+}
+
+.pp-serie {
+    fill: none;
+    stroke: var(--portero-tinta);
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.pp-serie-meta {
+    stroke: var(--portero-tinta-tenue);
+    stroke-width: 1;
+    stroke-dasharray: 2 3;
+}
+
+.pp-serie-punto {
+    fill: var(--portero-tinta);
+}
+
+/* Bloques: filete doble de tinta arriba, renglones con filete fino. */
+
+.pp-bloque {
+    min-width: 0;
+}
+
+.pp-bloque-cabeza {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    padding-top: 0.6rem;
+    border-top: 3px double var(--portero-tinta);
+}
+
+.pp-bloque-cabeza h4 {
+    font-size: 1.0625rem;
+    font-weight: 600;
+}
+
+.pp-bloque-cabeza--siguiente {
+    margin-top: 1.75rem;
+}
+
+.pp-renglones > li {
+    border-bottom: 1px solid var(--portero-filete);
+}
+
+/* ==========================================================================
+   1 · Inicio
+   ========================================================================== */
+
+.pp-marco {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+.pp-lomo {
+    display: none;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.25rem 0.9rem;
+    border-right: 1px solid var(--portero-filete);
+    background: var(--portero-hundido);
+}
+
+.pp-lomo-by {
+    margin-top: 0.1rem !important;
+    padding-left: 1.6rem !important;
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--portero-tinta-tenue);
+}
+
+.pp-lomo-cliente {
+    margin-top: 0.75rem !important;
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.pp-lomo-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+}
+
+.pp-lomo-grupo .pp-rotulo {
+    margin-bottom: 0.35rem;
+    font-size: 0.625rem;
+}
+
+.pp-lomo-enlace {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.35rem 0.5rem;
+    border-radius: 3px;
+    font-size: 0.8125rem;
+    color: var(--portero-tinta-media);
+}
+
+.pp-lomo-enlace.is-activo {
+    background: var(--portero-superficie);
+    font-weight: 600;
+    color: var(--portero-tinta);
+    box-shadow: inset 2px 0 0 var(--portero-acento);
+}
+
+.pp-lomo-pie {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-top: auto;
+}
+
+.pp-lomo-estado {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.75rem;
+    color: var(--portero-tinta-media);
+}
+
+.pp-punto-ok {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: var(--radius-full);
+    background: var(--portero-ok);
+}
+
+.pp-lampara {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    width: fit-content;
+    padding: 0.3rem 0.6rem;
+    border-radius: 3px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--portero-tinta-media);
+    white-space: nowrap;
+}
+
+.pp-lampara-luz {
+    width: 0.6rem;
+    height: 0.6rem;
+    border: 1px solid var(--portero-tinta-tenue);
+    border-radius: var(--radius-full);
+}
+
+.pp-lampara--encendida {
+    background: var(--portero-aviso-suave);
+    color: var(--portero-aviso-tinta);
+}
+
+.pp-lampara--encendida .pp-lampara-luz {
+    border: 0;
+    background: var(--portero-aviso);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--portero-aviso) 25%, transparent);
+}
+
+.pp-hoja {
+    min-width: 0;
+    padding: 1rem 1rem 1.5rem;
+}
+
+.pp-barra-angosta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: -1rem -1rem 1.25rem;
+    padding: 0.6rem 1rem;
+    border-bottom: 2px solid var(--portero-tinta);
+    background: var(--portero-papel);
+}
+
+.pp-rotulos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+}
+
+.pp-titular {
+    max-width: 40rem;
+    margin-top: 0.6rem !important;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.15;
+    text-wrap: balance;
+}
+
+.pp-pendiente {
+    color: var(--portero-aviso-tinta);
+}
+
+.pp-cifras {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.25rem !important;
+    padding: 1rem 0 !important;
+    border-top: 2px solid var(--portero-tinta);
+    border-bottom: 2px solid var(--portero-tinta);
+    list-style: none;
+}
+
+.pp-cifra {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.pp-cifra + .pp-cifra {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--portero-filete);
+}
+
+.pp-cifra-titulo {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0 !important;
+}
+
+.pp-cifra-fila {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.pp-cifra-valor {
+    font-family: var(--pp-serifa);
+    font-size: 3rem;
+    font-weight: 600;
+    line-height: 0.9;
+    font-variant-numeric: tabular-nums;
+    color: var(--portero-tinta);
+}
+
+.pp-cifra-detalle {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--portero-tinta-media);
+}
+
+.pp-columnas {
+    display: grid;
+    gap: 1.75rem;
+    margin-top: 1.75rem;
+}
+
+
+
+
+
+.pp-reparto {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin-top: 0.85rem !important;
+    list-style: none;
+}
+
+.pp-reparto li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.3rem 0.75rem;
+}
+
+.pp-reparto-nombre {
+    font-size: 0.8125rem;
+}
+
+.pp-reparto-pista {
+    position: relative;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    height: 0.45rem;
+    background: var(--portero-hundido);
+}
+
+.pp-reparto-pista > span:first-child {
+    display: block;
+    height: 100%;
+    background: var(--portero-tinta);
+}
+
+.pp-reparto-marca {
+    position: absolute;
+    top: -0.3rem;
+    bottom: -0.3rem;
+    width: 2px;
+    margin-left: -1px;
+    background: var(--portero-tinta);
+    box-shadow: 0 0 0 1px var(--portero-papel);
+}
+
+.pp-reparto-cifra {
+    font-family: var(--pp-mono);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.pp-reparto-cifra .pp-nota {
+    display: inline;
+}
+
+.pp-caliente {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.65rem 0;
+}
+
+.pp-caliente-cabeza {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+}
+
+.pp-embudo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin-top: 0.75rem !important;
+    list-style: none;
+}
+
+.pp-embudo li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.pp-embudo-texto {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.8125rem;
+}
+
+.pp-embudo-total {
+    font-family: var(--pp-mono);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Solo para lectores de pantalla. */
+.pp-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.pp-embudo-pista {
+    display: flex;
+    height: 0.6rem;
+    background: var(--portero-hundido);
+}
+
+.pp-tramo + .pp-tramo {
+    box-shadow: inset 1px 0 0 var(--portero-papel);
+}
+
+.pp-tramo--caliente {
+    background: var(--portero-caliente);
+}
+
+.pp-tramo--tibio {
+    background: var(--portero-tibio);
+}
+
+.pp-tramo--frio {
+    background: var(--portero-frio);
+}
+
+.pp-leyenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin-top: 0.75rem !important;
+    font-size: 0.75rem;
+    color: var(--portero-tinta-media);
+}
+
+.pp-leyenda span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+/* ==========================================================================
+   2 · Expediente
+   ========================================================================== */
+
+.pp-hoja--sola {
+    padding-top: 1.25rem;
+}
+
+.pp-expediente-cabeza {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    margin-top: 0.4rem;
+}
+
+.pp-titulo-pagina {
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.pp-expediente-datos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.9rem;
+    margin-top: 0.5rem !important;
+}
+
+.pp-resumen {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.25rem;
+    margin-top: 1.25rem !important;
+    padding: 0.9rem 0 !important;
+    border-top: 1px solid var(--portero-filete);
+    border-bottom: 1px solid var(--portero-filete);
+}
+
+.pp-resumen dd {
+    margin-top: 0.3rem !important;
+}
+
+.pp-resumen-valor {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.pp-conversacion {
+    list-style: none;
+}
+
+.pp-conversacion li {
+    display: grid;
+    grid-template-columns: 2.9rem 1fr;
+    gap: 0.6rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--portero-filete);
+}
+
+.pp-conversacion .pp-hora {
+    line-height: 1.4rem;
+}
+
+.pp-quien {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--portero-tinta);
+}
+
+.pp-quien--agente {
+    color: var(--portero-acento);
+}
+
+.pp-dijo {
+    margin-top: 0.2rem !important;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--portero-tinta-media);
+    overflow-wrap: anywhere;
+}
+
+.pp-dijo--lead {
+    font-family: var(--pp-serifa);
+    font-size: 0.9375rem;
+    color: var(--portero-tinta);
+}
+
+.pp-dijo mark {
+    padding: 0 0.15rem;
+    background: var(--portero-acento-suave);
+    color: var(--portero-tinta);
+    text-decoration: underline;
+    text-decoration-color: var(--portero-acento);
+    text-underline-offset: 4px;
+}
+
+.pp-documento {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.3rem !important;
+    padding: 0.35rem 0.6rem !important;
+    border: 1px solid var(--portero-filete);
+    background: var(--portero-superficie);
+    font-size: 0.8125rem;
+    color: var(--portero-tinta-media);
+    overflow-wrap: anywhere;
+}
+
+.pp-salio svg {
+    flex-shrink: 0;
+}
+
+.pp-salio {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.35rem !important;
+    font-size: 0.75rem;
+    color: var(--portero-acento);
+}
+
+.pp-perfil > div {
+    display: grid;
+    grid-template-columns: minmax(0, 7.5rem) 1fr;
+    gap: 0.75rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--portero-filete);
+}
+
+.pp-perfil dt {
+    font-size: 0.8125rem;
+    color: var(--portero-tinta-media);
+}
+
+.pp-perfil-valor {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.pp-cita {
+    display: block;
+    margin-top: 0.3rem;
+    padding-left: 0.5rem;
+    border-left: 2px solid var(--portero-acento);
+    font-family: var(--pp-serifa);
+    font-size: 0.875rem;
+    font-style: italic;
+    color: var(--portero-tinta-media);
+}
+
+.pp-cita .pp-hora {
+    font-style: normal;
+}
+
+.pp-sin-dato {
+    font-size: 0.8125rem;
+    color: var(--portero-tinta-tenue);
+}
+
+/* ==========================================================================
+   3 · Mis leads, en el celular
+   ========================================================================== */
+
+.pp-mesa {
+    display: flex;
+    justify-content: center;
+    padding: 1.75rem 0.75rem 0;
+    background: var(--portero-hundido);
+}
+
+.pp-telefono {
+    width: 100%;
+    max-width: 22rem;
+    padding: 0.6rem 0.6rem 0;
+    border-radius: 2.25rem 2.25rem 0 0;
+    background: var(--portero-tinta);
+    box-shadow: var(--shadow-2xl);
+}
+
+.pp-telefono-pantalla {
+    position: relative;
+    /* Alcanza para el vencido y el primero de hoy; lo demás se desvanece. */
+    height: 54rem;
+    border-radius: 1.75rem 1.75rem 0 0;
+    background: var(--portero-papel);
+    overflow: hidden;
+}
+
+/* El celular sigue hacia abajo: se desvanece en vez de cortarse en seco. */
+.pp-telefono-pantalla::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 4rem;
+    background: linear-gradient(to bottom, transparent, var(--portero-papel));
+    pointer-events: none;
+}
+
+/* Más aire arriba y a los lados: las esquinas redondeadas del celular. Con dos
+   clases para ganarle a la regla de .pp-barra-angosta en las @container de
+   abajo: esas miden la ventana, no el celular, y sus márgenes negativos la
+   metían debajo de las esquinas. */
+.pp-telefono .pp-barra-angosta--siempre {
+    margin: 0;
+    padding: 1.5rem 1.6rem 0.65rem;
+}
+
+.pp-telefono-hoja {
+    padding: 1.1rem 1.1rem 0;
+}
+
+.pp-mis-leads-resumen {
+    margin-top: 0.4rem !important;
+    font-size: 0.875rem;
+    color: var(--portero-tinta-media);
+}
+
+.pp-en-turno {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.4rem !important;
+    padding-bottom: 0.9rem !important;
+    border-bottom: 2px solid var(--portero-tinta);
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.pp-segmentos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 0.9rem;
+    border: 1px solid var(--portero-tinta);
+}
+
+.pp-segmentos span {
+    padding: 0.45rem 0.25rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-align: center;
+    color: var(--portero-tinta-media);
+}
+
+.pp-segmentos span + span {
+    border-left: 1px solid var(--portero-tinta);
+}
+
+.pp-segmentos .is-activo {
+    background: var(--portero-tinta);
+    color: var(--portero-superficie);
+}
+
+.pp-mi-lead {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1rem 0 0.9rem;
+    border-bottom: 1px solid var(--portero-filete);
+}
+
+.pp-rotulo--grupo {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.3rem !important;
+    padding-bottom: 0.35rem !important;
+    border-bottom: 1px solid var(--portero-tinta);
+}
+
+.pp-persona--grande {
+    font-size: 1.3rem !important;
+}
+
+.pp-ultimo {
+    padding-left: 0.6rem !important;
+    border-left: 2px solid var(--portero-tinta);
+    font-family: var(--pp-serifa);
+    font-size: 0.9375rem;
+    font-style: italic;
+    color: var(--portero-tinta);
+}
+
+.pp-paso {
+    display: flex;
+    gap: 0.45rem;
+    margin-top: 0.2rem !important;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.pp-paso svg {
+    margin-top: 0.15rem;
+    flex-shrink: 0;
+    color: var(--portero-tinta-media);
+}
+
+.pp-vence {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--portero-tinta-media);
+}
+
+.pp-vence--vencido {
+    color: var(--portero-mal-tinta);
+}
+
+.pp-acciones {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-top: 0.5rem !important;
+}
+
+.pp-acciones .pp-boton {
+    width: auto;
+    min-height: 2.75rem;
+    padding-inline: 0.5rem;
+}
+
+/* ==========================================================================
+   Del celular al escritorio, según el ancho de la ventana
+   ========================================================================== */
+
+@container (max-width: 359px) {
+    .pportal-puntos {
+        display: none;
+    }
+
+    .pp-acciones {
+        grid-template-columns: 1fr;
+    }
+
+    .pp-perfil > div {
+        grid-template-columns: 1fr;
+        gap: 0.2rem;
+    }
+
+    .pp-grafica {
+        width: 4.5rem;
+    }
+}
+
+@container (min-width: 560px) {
+    .pp-hoja {
+        padding: 1.25rem 1.5rem 1.75rem;
+    }
+
+    .pp-barra-angosta {
+        margin: -1.25rem -1.5rem 1.5rem;
+        padding: 0.7rem 1.5rem;
+    }
+
+    .pp-titular {
+        font-size: 1.875rem;
+    }
+
+    .pp-resumen {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+
+
+    /* Nombre, barra y cifra en un renglón. */
+    .pp-reparto li {
+        grid-template-columns: 7.5rem 1fr 4.5rem;
+    }
+
+    .pp-reparto-pista {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .pp-reparto-cifra {
+        text-align: right;
+    }
+}
+
+@container (min-width: 720px) {
+    .pp-cifras {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0;
+    }
+
+    .pp-cifra + .pp-cifra {
+        padding-top: 0;
+        padding-left: 1.25rem;
+        border-top: 0;
+        border-left: 1px solid var(--portero-filete);
+    }
+
+    .pp-cifra:not(:last-child) {
+        padding-right: 1.25rem;
+    }
+
+    .pp-columnas {
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+        gap: 2rem;
+    }
+
+    .pp-columnas--expediente {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    }
+
+    .pp-titulo-pagina {
+        font-size: 2rem;
+    }
+}
+
+@container (min-width: 900px) {
+    .pp-marco {
+        grid-template-columns: 12.5rem minmax(0, 1fr);
+    }
+
+    .pp-lomo {
+        display: flex;
+    }
+
+    .pp-marco .pp-barra-angosta {
+        display: none;
+    }
+
+    .pp-hoja {
+        padding: 1.5rem 1.75rem 2rem;
+    }
+
+    .pp-titular {
+        font-size: 2.125rem;
+    }
+
+    .pp-cifra-valor {
+        font-size: 3.5rem;
+    }
+}

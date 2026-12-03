@@ -76,6 +76,34 @@
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
   --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
   --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+
+  /* Bitácora: el sistema de diseño del portal de Portero. Solo para la réplica
+     del portal en /soluciones/portero/ (PorteroPortal), que tiene que verse
+     como el producto real. No los uses en el resto del sitio: ahí mandan los
+     colores de Vireon. Valores y contrastes de docs/diseno/02 del repo de
+     Portero. Todos claros: el portal también es de papel. */
+  --portero-papel: #F4F0E6;
+  --portero-superficie: #FBF9F4;
+  --portero-hundido: #EFEADD;
+  --portero-filete: #D9D2C0;
+  --portero-tinta: #1C2321;          /* 15.2:1 sobre papel */
+  --portero-tinta-media: #454D49;    /* 8.3:1 */
+  --portero-tinta-tenue: #636A64;    /* 5.3:1; 4.6:1 sobre hundido */
+  --portero-acento: #1F5E5B;         /* 7.1:1: enlaces, sección activa, evidencia */
+  --portero-acento-suave: #DCE9E5;
+  --portero-ok: #1A9070;             /* señal, nunca texto */
+  --portero-ok-tinta: #0F5C47;
+  --portero-ok-suave: #DDEFE7;
+  --portero-aviso: #C28A16;          /* señal, nunca texto */
+  --portero-aviso-tinta: #6F4A00;
+  --portero-aviso-suave: #F5E8C8;
+  --portero-mal: #A8321F;
+  --portero-mal-tinta: #8A2414;
+  /* Nivel de intención: solo en el medidor y las gráficas, nunca como texto. */
+  --portero-caliente: #8A3A22;
+  --portero-tibio: #B8694E;
+  --portero-frio: #D9A590;
+  --portero-sin-nivel: #BDB6A4;
 }
 
 * {

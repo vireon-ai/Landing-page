@@ -144,7 +144,7 @@ const PorteroConversacion = () => {
                     <h3 id="pconv-perfil-titulo">Perfil capturado</h3>
                     <span className="pconv-prioridad">
                         <Flame size={14} aria-hidden="true" />
-                        Prioridad alta
+                        Caliente
                     </span>
                 </div>
                 <dl className="pconv-perfil-datos">

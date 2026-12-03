@@ -31,7 +31,7 @@ import vireonLogo from '../assets/vireon-logo.png';
 import { CORREO_CONTACTO } from '../config';
 import { enviarConReintentos, guardarPendiente, reintentarPendientes, type Lead } from '../leads';
 import PorteroConversacion from './PorteroConversacion';
-import PorteroTablero from './PorteroTablero';
+import PorteroPortal from './PorteroPortal';
 import './Portero.css';
 
 /**
@@ -46,8 +46,8 @@ import './Portero.css';
  * Sin precios de Portero ni nada de tarifas, costo por mensaje, ventanas o
  * categorías de mensajes de Meta. Sin nombres de clientes ni de personas reales:
  * el cliente que ya opera es "nuestro primer cliente, una desarrolladora
- * inmobiliaria". Las cifras de las maquetas (chat y tablero) son ilustrativas y
- * así lo dicen en pantalla.
+ * inmobiliaria". Las cifras de las maquetas (chat y réplica del portal) son
+ * ilustrativas y así lo dicen en pantalla.
  *
  * Los textos marcados con VALIDAR no venían en el brief; se escribieron para que
  * la página funcione y hay que confirmarlos antes de publicar.
@@ -445,11 +445,11 @@ const HOY = [
 ];
 
 const CON_PORTERO = [
-    'Un agente de IA responde en segundos, siempre.',
+    'Un agente de IA responde en segundos, a cualquier hora.',
     'Bienvenida personalizada y automática para cada prospecto.',
     'Rotación automática entre los asesores activos.',
-    'Resumen, insights y perfil listos antes del primer contacto.',
-    'Tablero en vivo de captación, embudo y asesores.',
+    'Resumen, hallazgos y perfil listos antes del primer contacto.',
+    'Un portal donde la dirección ve la semana y cada asesor, su día.',
 ];
 
 const BENEFICIOS = [
@@ -567,7 +567,7 @@ const VisualHero = () => {
             <ol
                 className="phero-flujo"
                 role="img"
-                aria-label="Ejemplo ilustrativo del flujo de Portero: recibe el mensaje de WhatsApp, pregunta para qué busca, cuántas personas son, cómo piensa pagar y para cuándo; califica al prospecto con prioridad alta, le recomienda el modelo de 3 recámaras con el brochure y lo asigna a un asesor con el resumen y el perfil."
+                aria-label="Ejemplo ilustrativo del flujo de Portero: recibe el mensaje de WhatsApp, pregunta para qué busca, cuántas personas son, cómo piensa pagar y para cuándo; califica al prospecto como caliente, le recomienda el modelo de 3 recámaras con el brochure y lo asigna a un asesor con el resumen y el perfil."
             >
                 <li className="phero-paso">
                     <span className="phero-nodo">
@@ -638,7 +638,7 @@ const VisualHero = () => {
                         <span className="phero-paso-nombre">3 · Califica</span>
                         <span className="phero-prioridad">
                             <Flame size={13} />
-                            Prioridad alta
+                            Caliente
                         </span>
                         <span className="phero-tarjeta-meta phero-motivo">Pago definido · plazo corto</span>
                     </div>
@@ -864,23 +864,24 @@ const Portero = () => {
                     </div>
                 </section>
 
-                {/* 4 · Vista previa del tablero */}
+                {/* 4 · El portal, como se ve de verdad */}
                 <section className="portero-seccion portero-seccion--reticula" aria-labelledby="portero-tablero-titulo">
                     <div className="portero-fondo portero-fondo--reticula" aria-hidden="true" />
                     <div className="container portero-medio">
                         <div className="portero-encabezado portero-revelar">
-                            <Kicker>Vista previa del tablero</Kicker>
+                            <Kicker>Así se ve el portal</Kicker>
                             <h2 id="portero-tablero-titulo" className="portero-h2">
-                                La dirección deja de preguntar cómo va el mes.{' '}
-                                <span className="portero-acento">Lo ve.</span>
+                                La dirección ve la semana, el asesor ve su día.{' '}
+                                <span className="portero-acento">Nadie pide reportes.</span>
                             </h2>
                             <p className="portero-texto">
-                                Captación, embudo, prioridades y carga por asesor, desde el portal y sin pedirle
-                                reportes a nadie.
+                                Todo lo que Portero atiende queda en un portal con una vista para cada quien: si
+                                algún prospecto se quedó sin respuesta o sin asesor, de qué frase salió cada dato
+                                del perfil y qué le toca hoy a cada asesor.
                             </p>
                         </div>
                         <div className="portero-revelar">
-                            <PorteroTablero />
+                            <PorteroPortal />
                         </div>
                     </div>
                 </section>
@@ -929,7 +930,7 @@ const Portero = () => {
                                 <span />
                                 <span />
                                 <span />
-                                <p>Portal · Configuración del agente</p>
+                                <p>Lo que configura cada empresa</p>
                             </div>
                             <p id="portero-medida-lista" className="portero-medida-titulo">
                                 Cada empresa define
